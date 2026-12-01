@@ -1,4 +1,3 @@
-
 package uk.ac.westminster.products_api.repository;
 
 import org.springframework.stereotype.Repository;
@@ -20,12 +19,20 @@ public class InMemoryProductRepository implements ProductRepository {
 
     public InMemoryProductRepository() {
         save(new DigitalProduct(
-                1L, "Clean Code (E-book)", 29.99,
-                "/downloads/clean-code.pdf", 4.2));
+                1L,
+                "Clean Code (E-book)",
+                29.99,
+                "/downloads/clean-code.pdf",
+                4.2
+        ));
 
         save(new PhysicalProduct(
-                2L, "27-inch Monitor", 249.99,
-                5.4, "61cm x 41cm x 18cm"));
+                2L,
+                "27-inch Monitor",
+                249.99,
+                5.4,
+                "61cm x 41cm x 18cm"
+        ));
     }
 
     @Override

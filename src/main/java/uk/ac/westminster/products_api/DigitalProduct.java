@@ -6,13 +6,9 @@ public class DigitalProduct extends Product implements Discountable {
     private double fileSizeMB;
     private double discountedPrice;
 
-
-
-    // No-arg constructor
     public DigitalProduct() {
     }
 
-    // Full constructor
     public DigitalProduct(Long id, String name, double price,
                           String downloadUrl, double fileSizeMB) {
         super(id, name, price);
@@ -37,6 +33,12 @@ public class DigitalProduct extends Product implements Discountable {
 
     @Override
     public void applyDiscount(double rate) {
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException(
+                    "Discount must be between 0 and 20%"
+            );
+        }
+
         this.discountedPrice = getPrice() * (1 - rate);
     }
 

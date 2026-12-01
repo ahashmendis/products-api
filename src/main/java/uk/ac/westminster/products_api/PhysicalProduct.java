@@ -1,18 +1,14 @@
 package uk.ac.westminster.products_api;
 
-// A PhysicalProduct IS-A Product because it shares
-// the common product fields and behaviour.
-public class PhysicalProduct extends Product implements Discountable  {
+public class PhysicalProduct extends Product implements Discountable {
 
     private double weightKg;
     private String dimensions;
     private double discountedPrice;
 
-    // No-arg constructor
     public PhysicalProduct() {
     }
 
-    // Full constructor
     public PhysicalProduct(Long id, String name, double price,
                            double weightKg, String dimensions) {
         super(id, name, price);
@@ -37,13 +33,17 @@ public class PhysicalProduct extends Product implements Discountable  {
 
     @Override
     public void applyDiscount(double rate) {
-        double capped = Math.min(rate, 0.20);
-        this.discountedPrice = getPrice() * (1 - capped);
+        if (rate < 0 || rate > 0.20) {
+            throw new IllegalArgumentException(
+                    "Discount must be between 0 and 20%"
+            );
+        }
+
+        this.discountedPrice = getPrice() * (1 - rate);
     }
 
     @Override
     public double getDiscountedPrice() {
         return discountedPrice;
     }
-
 }

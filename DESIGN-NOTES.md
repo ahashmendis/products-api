@@ -1,0 +1,3 @@
+The ProductRepository interface in src/main/java/uk/ac/westminster/products_api/repository/ProductRepository.java applies dependency inversion because ProductService depends on the repository abstraction rather than the InMemoryProductRepository implementation.
+Because ProductService receives a ProductRepository through its constructor, ProductServiceTest can provide a Mockito mock to control repository responses without starting Spring or using the in-memory store.
+If the in-memory store were replaced by a database-backed repository, the repository implementation would change while ProductService and ProductController would continue using the same ProductRepository contract.
