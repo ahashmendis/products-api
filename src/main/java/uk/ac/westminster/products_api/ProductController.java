@@ -18,7 +18,7 @@ public class ProductController {
     // ---- in ProductController.java ----
     @GetMapping("/products/{id}")
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.getProductById(id);
     }
     @PostMapping("/products")
     public Product addProduct(@RequestBody DigitalProduct product) {
